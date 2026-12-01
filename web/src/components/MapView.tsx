@@ -65,6 +65,7 @@ function areaStyle(selected: boolean, here: boolean, dark: boolean): PathOptions
     fillColor: dark ? "#e8edf2" : "#0b0d0f",
     fillOpacity: selected ? (dark ? 0.06 : 0.03) : 0,
     lineJoin: "round",
+    bubblingMouseEvents: false,
   };
 }
 
@@ -148,7 +149,7 @@ export default function MapView({
                 opacity: 0.9,
               });
               layer.on("click", (e) => {
-                L.DomEvent.stopPropagation(e);
+                L.DomEvent.stop(e.originalEvent);
                 onArea(name === area ? null : name);
               });
             }}
@@ -390,7 +391,7 @@ function CircuitMarkers({
         if (!visible) return null;
 
         const color = mapDot(row.status, dark);
-        const radius = active ? 6.5 : row.status === "out" ? 5.5 : row.status === "stale" ? 4.5 : 3.5;
+        const radius = active ? 8 : row.status === "out" ? 7 : row.status === "stale" ? 6 : 5;
         const uncertain = ref?.confidence === "centroid";
 
         return (
@@ -398,7 +399,7 @@ function CircuitMarkers({
             {(row.status === "out" || active) && (
               <CircleMarker
                 center={position}
-                radius={active ? 10 : 8.5}
+                radius={active ? 12 : 10}
                 pathOptions={{
                   color,
                   weight: 1.5,
@@ -411,11 +412,18 @@ function CircuitMarkers({
             )}
             <CircleMarker
               center={position}
-              radius={18}
-              pathOptions={{ opacity: 0, fillColor: "#0b0d0f", fillOpacity: 0.001, weight: 0, className: "circuit-hit" }}
+              radius={22}
+              pathOptions={{
+                opacity: 0,
+                fillColor: "#0b0d0f",
+                fillOpacity: 0.001,
+                weight: 0,
+                className: "circuit-hit",
+                bubblingMouseEvents: false,
+              }}
               eventHandlers={{
                 click: (e) => {
-                  L.DomEvent.stopPropagation(e);
+                  L.DomEvent.stop(e.originalEvent);
                   onSelect(row.circuit.id);
                 },
               }}

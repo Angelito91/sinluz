@@ -111,8 +111,10 @@ body {
 }
 
 /* Puntos de circuito. */
-.circuit-dot {
+.circuit-hit {
   cursor: pointer;
+}
+.circuit-dot {
   transition: stroke-width 120ms ease-out;
 }
 .circuit-dot:focus-visible {
